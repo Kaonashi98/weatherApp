@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#194aa4">
+  <meta name="description" content="WeatherApp: meteo, previsioni, qualità dell'aria e località preferite. La stessa esperienza dell'app, nel browser.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="WeatherApp">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>WeatherApp</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="weather.css">
+  <link rel="preload" href="assets/assets/images/weatherapp-logo-web.webp" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/images/dawn-banner.webp" as="fetch" crossorigin>
+  <link rel="preload" href="flutter_bootstrap.js" as="script">
+  <style>
+    html, body { margin:0; width:100%; height:100%; overflow:hidden; }
+    html { background:linear-gradient(#22468b, #515a9f 27%, #d192b2 56%, #fbc197 84%, #fea861); }
+    #landscape, #landscape::after, #loading { position:fixed; inset:0; pointer-events:none; }
+    #landscape { overflow:hidden; }
+    #landscape::after {
+      content:"";
+      background:linear-gradient(125deg,#0343978a, #2c54b842 38%, #5c4abd23 72%, #38279e63);
+    }
+    #sky {
+      position:absolute; inset:-32px; width:calc(100% + 64px); height:calc(100% + 64px);
+      opacity:0;
+    }
+    #sky.loaded { opacity:1; }
+    #landscape svg { position:absolute; bottom:0; width:100%; height:min(32%, 44vw); z-index:1; }
+    #loading { display:grid; place-content:center; justify-items:center; gap:12px;
+      font:600 16px system-ui,sans-serif; color:white; text-shadow:0 1px 5px #082657; }
+    #loading img { width:76px; height:76px; border-radius:20px; }
+    /* Only the app fades in. The sky and mountains remain in place across routes. */
+    flutter-view, .ready #loading { opacity:0; }
+    .ready flutter-view { opacity:1; }
+    @media (prefers-reduced-motion: no-preference) {
+      #sky { animation:drift 14s ease-in-out infinite alternate; transition:opacity .32s ease; }
+      @keyframes drift {
+        from { transform:translate3d(-26px, -8px, 0); }
+        to { transform:translate3d(26px, 8px, 0); }
+      }
+      flutter-view { transition:opacity .23s ease-out; }
+      #loading { transition:opacity .12s ease-out; }
+    }
+  </style>
+</head>
+<body>
+  <div id="landscape" aria-hidden="true">
+    <img id="sky" src="assets/assets/images/dawn.webp" alt="" fetchpriority="high" decoding="async">
+    <svg viewBox="0 0 160 320" preserveAspectRatio="none">
+      <path fill="#6E70B0" fill-opacity="0.60" d="M0 320L0 103 1 95 2 88 3 88 4 80 5 75 6 74 7 73 8 71 9 77 10 83 11 95 12 102 13 106 14 104 15 106 16 112 17 115 18 113 19 111 20 102 21 101 22 91 23 88 24 89 25 92 26 93 27 99 28 97 29 109 30 117 31 125 32 125 33 123 34 117 35 109 36 109 37 105 38 104 39 103 40 110 41 116 42 127 43 131 44 132 45 141 46 152 47 163 48 176 49 162 50 158 51 151 52 151 53 153 54 145 55 144 56 150 57 146 58 142 59 139 60 135 61 130 62 131 63 130 64 136 65 132 66 136 67 146 68 150 69 154 70 163 71 166 72 176 73 171 74 156 75 149 76 147 77 140 78 128 79 119 80 114 81 114 82 105 83 92 84 84 85 81 86 76 87 75 88 78 89 80 90 87 91 93 92 108 93 113 94 116 95 123 96 137 97 132 98 132 99 131 100 121 101 113 102 97 103 88 104 84 105 84 106 76 107 62 108 58 109 55 110 46 111 43 112 40 113 49 114 51 115 57 116 57 117 61 118 59 119 64 120 72 121 63 122 63 123 55 124 49 125 39 126 23 127 12 128 11 129 19 130 33 131 31 132 39 133 42 134 51 135 62 136 67 137 66 138 68 139 67 140 57 141 47 142 47 143 38 144 32 145 36 146 47 147 63 148 72 149 78 150 77 151 77 152 88 153 76 154 72 155 68 156 67 157 71 158 67 159 61 160 53L160 320Z"/>
+      <path fill="#455CA2" fill-opacity="0.80" d="M0 320L0 76 1 85 2 86 3 88 4 91 5 96 6 98 7 111 8 116 9 120 10 128 11 130 12 128 13 131 14 130 15 137 16 144 17 147 18 146 19 151 20 150 21 152 22 163 23 173 24 177 25 173 26 175 27 175 28 170 29 163 30 159 31 156 32 160 33 164 34 163 35 161 36 167 37 170 38 174 39 183 40 187 41 189 42 186 43 193 44 194 45 197 46 206 47 206 48 210 49 208 50 215 51 217 52 216 53 228 54 232 55 236 56 240 57 237 58 236 59 222 60 218 61 214 62 217 63 221 64 217 65 225 66 224 67 222 68 221 69 226 70 232 71 229 72 231 73 228 74 217 75 213 76 216 77 208 78 202 79 190 80 185 81 193 82 194 83 193 84 197 85 199 86 200 87 197 88 197 89 190 90 191 91 190 92 186 93 176 94 173 95 168 96 154 97 156 98 160 99 168 100 175 101 175 102 177 103 188 104 190 105 184 106 174 107 173 108 170 109 171 110 169 111 166 112 158 113 151 114 150 115 138 116 129 117 119 118 119 119 114 120 115 121 118 122 124 123 125 124 132 125 133 126 132 127 133 128 132 129 125 130 127 131 114 132 110 133 105 134 97 135 100 136 99 137 96 138 101 139 107 140 114 141 115 142 115 143 119 144 128 145 119 146 116 147 109 148 95 149 87 150 86 151 80 152 78 153 82 154 86 155 85 156 87 157 91 158 101 159 98 160 103L160 320Z"/>
+      <path fill="#2C4785" fill-opacity="0.89" d="M0 320L0 160 1 154 2 153 3 151 4 147 5 148 6 144 7 143 8 144 9 143 10 144 11 148 12 151 13 155 14 163 15 166 16 173 17 176 18 180 19 185 20 183 21 188 22 187 23 188 24 189 25 191 26 193 27 198 28 204 29 212 30 213 31 215 32 218 33 222 34 224 35 228 36 229 37 227 38 231 39 237 40 240 41 244 42 249 43 249 44 253 45 252 46 249 47 249 48 252 49 260 50 262 51 268 52 271 53 270 54 271 55 273 56 275 57 278 58 281 59 283 60 286 61 285 62 281 63 283 64 283 65 284 66 281 67 281 68 280 69 277 70 278 71 278 72 278 73 279 74 276 75 274 76 268 77 268 78 263 79 262 80 263 81 265 82 268 83 268 84 273 85 274 86 275 87 269 88 269 89 266 90 263 91 262 92 256 93 255 94 256 95 251 96 246 97 241 98 240 99 237 100 232 101 226 102 225 103 224 104 223 105 221 106 221 107 216 108 214 109 216 110 214 111 210 112 206 113 202 114 198 115 195 116 189 117 183 118 182 119 176 120 172 121 175 122 179 123 185 124 187 125 187 126 192 127 191 128 190 129 189 130 184 131 185 132 183 133 182 134 177 135 168 136 163 137 161 138 155 139 154 140 158 141 151 142 148 143 145 144 137 145 139 146 139 147 140 148 137 149 135 150 130 151 128 152 122 153 120 154 114 155 109 156 103 157 98 158 96 159 100 160 99L160 320Z"/>
+      <path fill="#162E64" fill-opacity="1.00" d="M0 320L0 173 1 176 2 174 3 179 4 181 5 186 6 189 7 194 8 196 9 203 10 205 11 205 12 208 13 210 14 211 15 210 16 214 17 220 18 222 19 226 20 232 21 240 22 243 23 248 24 250 25 251 26 254 27 255 28 254 29 258 30 258 31 257 32 256 33 260 34 262 35 264 36 262 37 265 38 269 39 274 40 275 41 276 42 279 43 282 44 285 45 285 46 283 47 286 48 285 49 286 50 289 51 295 52 296 53 296 54 294 55 294 56 297 57 298 58 299 59 300 60 301 61 304 62 303 63 303 64 306 65 308 66 308 67 312 68 314 69 318 70 320 71 324 72 325 73 328 74 330 75 332 76 334 77 338 78 340 79 344 80 350 81 351 82 348 83 347 84 350 85 349 86 349 87 346 88 340 89 336 90 332 91 332 92 328 93 327 94 327 95 326 96 325 97 321 98 319 99 313 100 311 101 307 102 307 103 302 104 302 105 295 106 292 107 288 108 283 109 282 110 279 111 275 112 275 113 275 114 272 115 270 116 270 117 266 118 263 119 262 120 260 121 260 122 263 123 262 124 263 125 262 126 260 127 258 128 254 129 250 130 251 131 250 132 250 133 247 134 246 135 239 136 235 137 233 138 232 139 230 140 226 141 226 142 225 143 220 144 218 145 217 146 213 147 209 148 205 149 204 150 204 151 200 152 196 153 192 154 189 155 187 156 182 157 183 158 182 159 180 160 179L160 320Z"/>
+    </svg>
+  </div>
+  <div id="loading" role="status"><img src="icons/Icon-192.png" alt="">WeatherApp</div>
+  <noscript>Attiva JavaScript per utilizzare WeatherApp.</noscript>
+  <script>
+    const sky = document.getElementById('sky');
+    sky.decode().then(() => sky.classList.add('loaded')).catch(() => sky.remove());
+    window.addEventListener('flutter-first-frame', () => {
+      const loading = document.getElementById('loading');
+      requestAnimationFrame(() => {
+        document.body.classList.add('ready');
+        loading.setAttribute('aria-hidden', 'true');
+        Promise.allSettled(loading.getAnimations().map(animation => animation.finished))
+          .then(() => loading.remove());
+      });
+    }, {once:true});
+  </script>
+  <script type="module">
+    import { migrateLegacyStorage } from './storage-migration.js';
+    migrateLegacyStorage();
+    const script = document.createElement('script');
+    script.src = 'flutter_bootstrap.js';
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>

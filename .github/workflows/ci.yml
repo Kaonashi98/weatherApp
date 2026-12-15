@@ -11,7 +11,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
@@ -29,8 +29,30 @@ jobs:
       - name: Check formatting
         run: npm run format:check
 
+      - name: Run existing Angular tests
+        run: npm run test:angular
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.6'
+          channel: stable
+          cache: true
+
+      - name: Resolve Flutter web dependencies
+        working-directory: flutter_app
+        run: flutter pub get --enforce-lockfile
+
+      - name: Analyze shared Flutter application
+        working-directory: flutter_app
+        run: flutter analyze --no-pub
+
+      - name: Check browser adapters formatting
+        working-directory: flutter_app
+        run: dart format --output=none --set-exit-if-changed lib/services/http_browser.dart lib/services/cache_compression.dart lib/services/cache_compression_browser.dart lib/services/browser_location.dart
+
       - name: Build production bundle
         run: npm run build
 
-      - name: Run unit tests
+      - name: Run shared application and migration tests
         run: npm test

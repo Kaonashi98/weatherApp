@@ -1,0 +1,47 @@
+name: weather_app_flutter
+description: "WeatherApp: la stessa esperienza dell'applicazione Flutter nel browser."
+publish_to: 'none'
+version: 1.6.1+24
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  shared_preferences: ^2.5.5
+  timezone: ^0.11.2
+  archive: 4.0.9
+  url_launcher: ^6.3.2
+  http: ^1.6.0
+  http_parser: ^4.1.2
+  web: ^1.1.1
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/roboto-regular.ttf
+        - asset: assets/fonts/roboto-medium.ttf
+          weight: 500
+        - asset: assets/fonts/roboto-bold.ttf
+          weight: 700
+        - asset: assets/fonts/roboto-black.ttf
+          weight: 900
+  assets:
+    - assets/images/dawn.webp
+    - assets/images/dawn-banner.webp
+    - assets/images/weatherapp-logo-web.webp
+    - assets/images/weatherapp-logo-cropped.png
+    - assets/branding/v3/weatherapp-icon-master.png
+    - assets/condizioni_atmosferiche/
+    - assets/weather_icons/day/
+    - assets/weather_icons/night/

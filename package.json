@@ -3,15 +3,20 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
+    "start": "node tools/serve-web.mjs",
+    "build": "node tools/build-web.mjs",
+    "start:angular": "ng serve",
+    "build:angular": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test --watch=false",
+    "test": "node tools/test-web.mjs",
+    "test:migration": "node --test tools/storage-migration.test.mjs",
+    "test:angular": "ng test --watch=false",
     "test:watch": "ng test",
     "format": "prettier --write package.json README.md .github src/app/app.ts src/app/app.html src/app/app.css src/app/app.spec.ts src/app/weather-scene.ts src/app/weather-scene.spec.ts src/app/weather-scene-effects.ts src/app/services/weather.ts src/app/services/weather.spec.ts src/app/services/geocoding.ts src/app/services/open-meteo-client.ts src/app/services/weather-errors.ts src/app/services/weather.models.ts",
     "format:check": "prettier --check package.json README.md .github src/app/app.ts src/app/app.html src/app/app.css src/app/app.spec.ts src/app/weather-scene.ts src/app/weather-scene.spec.ts src/app/weather-scene-effects.ts src/app/services/weather.ts src/app/services/weather.spec.ts src/app/services/geocoding.ts src/app/services/open-meteo-client.ts src/app/services/weather-errors.ts src/app/services/weather.models.ts"
   },
   "prettier": {
+    "endOfLine": "auto",
     "printWidth": 100,
     "singleQuote": true,
     "overrides": [
@@ -26,27 +31,23 @@
   "private": true,
   "packageManager": "npm@11.8.0",
   "dependencies": {
-    "@angular/common": "^22.1.6",
-    "@angular/compiler": "^22.1.6",
-    "@angular/core": "^22.1.6",
-    "@angular/forms": "^22.1.6",
-    "@angular/platform-browser": "^22.1.6",
-    "@angular/router": "^22.1.6",
+    "@angular/common": "^22.3.3",
+    "@angular/compiler": "^22.3.3",
+    "@angular/core": "^22.3.3",
+    "@angular/forms": "^22.3.3",
+    "@angular/platform-browser": "^22.3.3",
+    "@angular/router": "^22.3.3",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "^0.16.3"
   },
   "devDependencies": {
-    "@angular/build": "^22.1.8",
-    "@angular/cli": "^22.1.8",
-    "@angular/compiler-cli": "^22.1.6",
+    "@angular/build": "^22.3.1",
+    "@angular/cli": "^22.3.1",
+    "@angular/compiler-cli": "^22.3.3",
     "jsdom": "^27.1.0",
     "prettier": "^3.9.6",
     "typescript": "~6.0.3",
     "vitest": "^4.1.11"
-  },
-  "overrides": {
-    "@babel/core": "7.29.7",
-    "esbuild": "0.28.1"
   }
 }

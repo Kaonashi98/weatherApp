@@ -1,105 +1,54 @@
 # WeatherApp
 
-WeatherApp è una webapp meteo responsive realizzata con Angular. Permette di cercare una località, consultare condizioni attuali e previsioni e visualizza una scena atmosferica dinamica coerente con meteo, ora locale, alba, tramonto e notte.
+[Apri WeatherApp](https://weather-app-blond-six-70.vercel.app/) · [Informativa privacy](https://weather-app-blond-six-70.vercel.app/privacy.html)
 
-Demo: [weather-app-blond-six-70.vercel.app](https://weather-app-blond-six-70.vercel.app/)
+WeatherApp mostra il meteo attuale e le previsioni su PC e smartphone. Puoi cercare una città, scegliere una località salvata o consentire al browser di usare la posizione. L’interfaccia è disponibile in italiano e inglese.
 
 ## Funzionalità
 
-- ricerca con suggerimenti e supporto alle località omonime;
-- condizioni attuali, prossime 24 ore e previsioni per 7 giorni;
-- temperatura, umidità, vento, precipitazioni, UV e temperatura percepita;
-- alba e tramonto di sole e luna, quando disponibili;
-- recenti, preferiti e lingua salvati soltanto nel browser;
-- messaggi distinti per località inesistente, assenza di rete e servizio indisponibile;
-- timeout delle richieste, cancellazione delle ricerche superate e fallback per dati astronomici mancanti;
-- scena meteo animata con supporto a `prefers-reduced-motion`;
-- interfaccia italiana e inglese, responsive da smartphone a desktop.
+- Riepilogo della giornata, temperatura percepita, precipitazioni, umidità, vento e visibilità.
+- Previsioni a 24, 48 e 72 ore, grafici interattivi, sette giorni con riepilogo e dettaglio orario.
+- Percorso di sole e luna, qualità dell’aria e pollini, quando disponibili.
+- Recenti, preferiti, confronto delle località, città di avvio e unità metriche o imperiali.
+- Installazione come PWA e consultazione offline delle previsioni salvate per 24 ore.
 
-Le condizioni forti (temporale, neve, pioggia e nebbia) hanno priorità visiva sui temi solari. Il sole segue l'avanzamento fra alba e tramonto; dopo il tramonto rimane una breve fase di cielo caldo prima della notte.
+Il browser gestisce lo scorrimento delle pagine, della fascia delle ore e dei pannelli. La webapp rispetta la preferenza di movimento ridotto. Le preferenze e i dati salvati restano nel browser. Al primo avvio, la webapp importa i valori compatibili della versione precedente senza sovrascrivere le nuove preferenze.
 
-## Stack
+## Struttura
 
-- Angular 22 e TypeScript in modalità strict;
-- Angular Forms e HttpClient;
-- RxJS;
-- Vitest tramite il test runner Angular;
-- CSS responsive e Canvas 2D per gli effetti atmosferici;
-- Vercel per la demo pubblica.
-
-## API e dati
-
-- **Open-Meteo Geocoding API**: ricerca delle località;
-- **Open-Meteo Forecast API**: condizioni, forecast e campi astronomici giornalieri;
-- **GeoNames**: dataset a monte del servizio di geocodifica Open-Meteo; la webapp non chiama direttamente GeoNames.
-
-Il codice corrente non effettua richieste dirette a MET Norway. Non sono richieste API key o variabili d'ambiente.
-
-## Architettura
-
-`AppComponent` orchestra stato e interazioni della schermata senza conoscere i dettagli HTTP dei provider. La pipeline dati è divisa in poche unità:
-
-```text
-src/app/
-  app.ts                         orchestrazione UI e lifecycle
-  app.html                       schermata principale e dialog
-  app.css                        layout, temi e responsive
-  weather-scene.ts               logica pura per temi, codici e orari solari
-  weather-scene-effects.ts       rendering Canvas degli effetti atmosferici
-  services/
-    weather.ts                   facciata forecast e mapping del view model
-    geocoding.ts                 ricerca, deduplicazione e scelta località
-    open-meteo-client.ts         timeout ed error mapping HTTP condivisi
-    weather.models.ts            contratti di dominio e view model
-    weather-errors.ts            errori applicativi tipizzati
-    recent-cities.ts             cronologia locale compatibile
-    favorite-cities.ts           preferiti locali
-    app-language.ts              preferenza lingua
-
-public/
-  condizioni_atmosferiche/       asset della scena
-  weather_icons/                 icone meteo giorno/notte
-  images/                        logo
-  privacy.html                   informativa privacy bilingue
-```
-
-Non viene usato uno state manager esterno: per le dimensioni dell'app, stato locale e servizi Angular mantengono il flusso più semplice e leggibile.
+- `flutter_app/lib/` contiene i servizi meteo, i modelli, le traduzioni e le schermate della versione web basata su WeatherApp 1.6.1+24. La versione Android è mantenuta separatamente.
+- `flutter_app/web/` contiene l’avvio della PWA, gli stili per i componenti del browser e la migrazione dei dati.
+- `tools/` contiene gli script di compilazione, verifica, test e avvio locale.
+- `public/privacy.html` contiene l’informativa bilingue. La build la pubblica allo stesso indirizzo della versione precedente.
+- `src/` conserva la versione Angular precedente. Per avviarla o verificarla sono disponibili `npm run start:angular`, `npm run build:angular` e `npm run test:angular`.
 
 ## Avvio locale
 
-Requisiti: Node.js 22 e npm 11.
+Usa Node.js 22 e Flutter 3.44.6. Se Flutter è assente, la build scarica il relativo SDK in `.flutter-sdk/`. Per usare un SDK esistente puoi impostare `FLUTTER_ROOT`.
 
-```bash
+```sh
 npm ci
+npm run build
 npm start
 ```
 
-Apri `http://localhost:4200`.
+Apri [127.0.0.1:4200](http://127.0.0.1:4200/). Il server locale distribuisce il contenuto di `dist/weather-app/browser`. Dopo una modifica, ricompila la webapp e aggiorna la pagina.
 
-## Qualità e test
+## Verifiche
 
-```bash
-npm run build
-npm test
-npm run test:watch
+```sh
 npm run format:check
+npm test
 npm audit
 npm ls
+cd flutter_app
+flutter analyze --no-pub
 ```
 
-I test coprono servizi di persistenza, lingua, geocodifica, località omonime, errori HTTP, payload incompleti, fallback astronomico, protezione dalle risposte obsolete e priorità della scena meteo.
+La suite include i test di migrazione dei dati Angular e quelli dei servizi e dei widget Flutter. I test nel browser con API reali si eseguono separatamente da `flutter_app/` con `flutter test --platform chrome test/browser/browser_smoke_test.dart`.
 
-La GitHub Action in `.github/workflows/ci.yml` esegue su push a `main` e pull request: installazione riproducibile, controllo Prettier, build di produzione e test non interattivi.
+Per verificare lo scorrimento, apri le previsioni, scorri le ore, consulta il dettaglio di un giorno e torna alla settimana. Entrambe le posizioni devono essere conservate.
 
-## Deploy
+## Pubblicazione
 
-La demo è ospitata su Vercel. Il repository non contiene script che pubblicano automaticamente dal computer locale; la configurazione del progetto Vercel collegato gestisce il deploy dopo gli aggiornamenti del branch configurato.
-
-## Limitazioni
-
-- disponibilità e precisione dipendono dai servizi Open-Meteo;
-- alcuni eventi lunari non sono disponibili per tutte le date o località;
-- recenti, preferiti e lingua non vengono sincronizzati tra dispositivi;
-- la webapp non usa la posizione GPS e richiede una ricerca testuale.
-
-Le informazioni sul trattamento dei dati sono disponibili nell'[informativa privacy](https://weather-app-blond-six-70.vercel.app/privacy.html).
+GitHub Actions esegue i controlli su push a `main` e sulle pull request. Il progetto Vercel collegato a GitHub pubblica la build web di `lib/main.dart`. Il service worker conserva le risorse necessarie all’avvio offline. Disponibilità e precisione delle previsioni dipendono dai servizi esterni e dalla copertura della località.

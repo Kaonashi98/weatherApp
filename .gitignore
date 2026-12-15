@@ -41,3 +41,28 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Local Flutter web build tooling
+flutter_app/.dart_tool/
+flutter_app/build/
+flutter_app/.flutter-plugins-dependencies
+flutter_app/coverage/
+/.flutter-sdk/
+/.vercel/
+
+# Local configuration, credentials and diagnostic runs
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+key.properties
+**/local.properties
+*.log
+*.bak
+*.har
+flutter_app/browser_test/scroll_profile.dart

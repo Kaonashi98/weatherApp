@@ -92,8 +92,10 @@
                     [attr.aria-selected]="activeSuggestionIndex === $index"
                     (click)="selectCitySuggestion(suggestion)"
                   >
-                    <span class="suggestion-name">{{ suggestion.name }}</span
-                    ><span class="suggestion-meta">{{ getSuggestionMeta(suggestion) }}</span>
+                    <span class="suggestion-name">{{ suggestion.name }}</span><span
+                      class="suggestion-meta"
+                      >{{ getSuggestionMeta(suggestion) }}</span
+                    >
                   </button>
                 }
               }
@@ -252,8 +254,7 @@
             @if (weatherView === 'now') {
               <div class="temperature-row">
                 <div class="temperature">
-                  <span>{{ weatherData.temperature }}</span
-                  ><small>&deg;C</small>
+                  <span>{{ weatherData.temperature }}</span><small>&deg;C</small>
                 </div>
                 <div class="weather-icon">
                   <img
@@ -265,36 +266,44 @@
               </div>
               <div class="details">
                 <div class="detail">
-                  <span class="detail__label">{{ t('humidity') }}</span
-                  ><strong>{{ weatherData.humidity }}%</strong>
+                  <span class="detail__label">{{ t('humidity') }}</span><strong
+                    >{{ weatherData.humidity }}%</strong
+                  >
                 </div>
                 <div class="detail">
-                  <span class="detail__label">{{ t('wind') }}</span
-                  ><strong>{{ weatherData.windSpeed }} km/h</strong>
+                  <span class="detail__label">{{ t('wind') }}</span><strong
+                    >{{ weatherData.windSpeed }} km/h</strong
+                  >
                 </div>
                 <div class="detail detail--time detail--wide">
-                  <span class="detail__label">{{ t('localTime') }}</span
-                  ><strong>{{ weatherData.localDateTime }}</strong>
+                  <span class="detail__label">{{ t('localTime') }}</span><strong>{{
+                    weatherData.localDateTime
+                  }}</strong>
                 </div>
                 <div class="detail">
-                  <span class="detail__label">{{ t('sunrise') }}</span
-                  ><strong>{{ weatherData.sunRiseLabel }}</strong>
+                  <span class="detail__label">{{ t('sunrise') }}</span><strong>{{
+                    weatherData.sunRiseLabel
+                  }}</strong>
                 </div>
                 <div class="detail">
-                  <span class="detail__label">{{ t('sunset') }}</span
-                  ><strong>{{ weatherData.sunSetLabel }}</strong>
+                  <span class="detail__label">{{ t('sunset') }}</span><strong>{{
+                    weatherData.sunSetLabel
+                  }}</strong>
                 </div>
                 <div class="detail">
-                  <span class="detail__label">{{ t('moonrise') }}</span
-                  ><strong>{{ weatherData.moonRiseLabel }}</strong>
+                  <span class="detail__label">{{ t('moonrise') }}</span><strong>{{
+                    weatherData.moonRiseLabel
+                  }}</strong>
                 </div>
                 <div class="detail">
-                  <span class="detail__label">{{ t('moonset') }}</span
-                  ><strong>{{ weatherData.moonSetLabel }}</strong>
+                  <span class="detail__label">{{ t('moonset') }}</span><strong>{{
+                    weatherData.moonSetLabel
+                  }}</strong>
                 </div>
                 <div class="detail detail--time detail--updated">
-                  <span class="detail__label">{{ t('updated') }}</span
-                  ><strong>{{ weatherData.updatedAtLabel }}</strong>
+                  <span class="detail__label">{{ t('updated') }}</span><strong>{{
+                    weatherData.updatedAtLabel
+                  }}</strong>
                 </div>
               </div>
             } @else {
@@ -303,9 +312,10 @@
                 <div class="hourly-list">
                   @for (hour of weatherData.hourly; track hour.time) {
                     <button type="button" class="hourly-card" (click)="openHour(hour)">
-                      <span>{{ hour.timeLabel }}</span
-                      ><img [src]="hour.iconUrl" [alt]="hour.description" /><strong
-                        >{{ hour.temperature }}°</strong
+                      <span>{{ hour.timeLabel }}</span><img
+                        [src]="hour.iconUrl"
+                        [alt]="hour.description"
+                      /><strong>{{ hour.temperature }}°</strong
                       ><small>☔ {{ hour.precipitationProbability }}%</small>
                     </button>
                   }
@@ -316,10 +326,10 @@
                 <div class="daily-list">
                   @for (day of weatherData.daily; track day.date) {
                     <button type="button" class="daily-card" (click)="openDay(day)">
-                      <span class="daily-date">{{ day.shortDateLabel }}</span
-                      ><img [src]="day.iconUrl" [alt]="day.description" /><span
-                        class="daily-description"
-                        >{{ day.description }}</span
+                      <span class="daily-date">{{ day.shortDateLabel }}</span><img
+                        [src]="day.iconUrl"
+                        [alt]="day.description"
+                      /><span class="daily-description">{{ day.description }}</span
                       ><strong>{{ day.temperatureMin }}° / {{ day.temperatureMax }}°</strong
                       ><small>☔ {{ day.precipitationProbability }}%</small>
                     </button>
@@ -367,57 +377,51 @@
         <div class="detail-hero">
           <img [src]="selectedDay.iconUrl" [alt]="selectedDay.description" />
           <div>
-            <strong>{{ selectedDay.description }}</strong
-            ><span>{{ selectedDay.temperatureMin }}° / {{ selectedDay.temperatureMax }}°</span>
+            <strong>{{ selectedDay.description }}</strong><span
+              >{{ selectedDay.temperatureMin }}° / {{ selectedDay.temperatureMax }}°</span
+            >
           </div>
         </div>
         <div class="modal-metrics">
           <div>
-            <span>{{ t('feelsLike') }}</span
-            ><strong
+            <span>{{ t('feelsLike') }}</span><strong
               >{{ selectedDay.apparentTemperatureMin }}° /
               {{ selectedDay.apparentTemperatureMax }}°</strong
             >
           </div>
           <div>
-            <span>{{ t('rainChance') }}</span
-            ><strong>{{ selectedDay.precipitationProbability }}%</strong>
+            <span>{{ t('rainChance') }}</span><strong
+              >{{ selectedDay.precipitationProbability }}%</strong
+            >
           </div>
           <div>
-            <span>{{ t('precipitation') }}</span
-            ><strong>{{ selectedDay.precipitationSum }} mm</strong>
+            <span>{{ t('precipitation') }}</span><strong
+              >{{ selectedDay.precipitationSum }} mm</strong
+            >
           </div>
           <div>
-            <span>{{ t('rain') }}</span
-            ><strong>{{ selectedDay.rainSum }} mm</strong>
+            <span>{{ t('rain') }}</span><strong>{{ selectedDay.rainSum }} mm</strong>
           </div>
           <div>
-            <span>{{ t('showers') }}</span
-            ><strong>{{ selectedDay.showersSum }} mm</strong>
+            <span>{{ t('showers') }}</span><strong>{{ selectedDay.showersSum }} mm</strong>
           </div>
           <div>
-            <span>{{ t('snow') }}</span
-            ><strong>{{ selectedDay.snowfallSum }} cm</strong>
+            <span>{{ t('snow') }}</span><strong>{{ selectedDay.snowfallSum }} cm</strong>
           </div>
           <div>
-            <span>{{ t('wind') }}</span
-            ><strong>{{ selectedDay.windSpeedMax }} km/h</strong>
+            <span>{{ t('wind') }}</span><strong>{{ selectedDay.windSpeedMax }} km/h</strong>
           </div>
           <div>
-            <span>{{ t('gusts') }}</span
-            ><strong>{{ selectedDay.windGustsMax }} km/h</strong>
+            <span>{{ t('gusts') }}</span><strong>{{ selectedDay.windGustsMax }} km/h</strong>
           </div>
           <div>
-            <span>{{ t('uv') }}</span
-            ><strong>{{ selectedDay.uvIndexMax }}</strong>
+            <span>{{ t('uv') }}</span><strong>{{ selectedDay.uvIndexMax }}</strong>
           </div>
           <div>
-            <span>{{ t('sunrise') }}</span
-            ><strong>{{ selectedDay.sunriseLabel }}</strong>
+            <span>{{ t('sunrise') }}</span><strong>{{ selectedDay.sunriseLabel }}</strong>
           </div>
           <div>
-            <span>{{ t('sunset') }}</span
-            ><strong>{{ selectedDay.sunsetLabel }}</strong>
+            <span>{{ t('sunset') }}</span><strong>{{ selectedDay.sunsetLabel }}</strong>
           </div>
           <div>
             <span>{{ t('moonrise') }} / {{ t('moonset') }}</span
@@ -427,8 +431,7 @@
         <div class="period-grid">
           @if (selectedDay.morning) {
             <div class="period-card">
-              <strong>{{ selectedDay.morning.label }}</strong
-              ><img
+              <strong>{{ selectedDay.morning.label }}</strong><img
                 [src]="selectedDay.morning.iconUrl"
                 [alt]="selectedDay.morning.description"
               /><span
@@ -439,8 +442,7 @@
           }
           @if (selectedDay.evening) {
             <div class="period-card">
-              <strong>{{ selectedDay.evening.label }}</strong
-              ><img
+              <strong>{{ selectedDay.evening.label }}</strong><img
                 [src]="selectedDay.evening.iconUrl"
                 [alt]="selectedDay.evening.description"
               /><span
@@ -490,24 +492,23 @@
         </div>
         <div class="modal-metrics">
           <div>
-            <span>{{ t('humidity') }}</span
-            ><strong>{{ selectedHour.humidity }}%</strong>
+            <span>{{ t('humidity') }}</span><strong>{{ selectedHour.humidity }}%</strong>
           </div>
           <div>
-            <span>{{ t('rainChance') }}</span
-            ><strong>{{ selectedHour.precipitationProbability }}%</strong>
+            <span>{{ t('rainChance') }}</span><strong
+              >{{ selectedHour.precipitationProbability }}%</strong
+            >
           </div>
           <div>
-            <span>{{ t('precipitation') }}</span
-            ><strong>{{ selectedHour.precipitation }} mm</strong>
+            <span>{{ t('precipitation') }}</span><strong
+              >{{ selectedHour.precipitation }} mm</strong
+            >
           </div>
           <div>
-            <span>{{ t('wind') }}</span
-            ><strong>{{ selectedHour.windSpeed }} km/h</strong>
+            <span>{{ t('wind') }}</span><strong>{{ selectedHour.windSpeed }} km/h</strong>
           </div>
           <div>
-            <span>{{ t('gusts') }}</span
-            ><strong>{{ selectedHour.windGusts }} km/h</strong>
+            <span>{{ t('gusts') }}</span><strong>{{ selectedHour.windGusts }} km/h</strong>
           </div>
         </div>
       </section>
@@ -600,8 +601,7 @@
         <div class="info-links">
           <a href="/privacy.html">{{
             languageCode === 'it' ? 'Informativa privacy' : 'Privacy policy'
-          }}</a
-          ><a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener noreferrer"
+          }}</a><a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener noreferrer"
             >Open-Meteo · CC BY 4.0</a
           >
         </div>
